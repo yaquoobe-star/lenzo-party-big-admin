@@ -1,0 +1,14 @@
+{
+  "methods": ["email"],
+  "headline": "Lenzo Party Admin",
+  "subtitle": "Secure owner access for the Lenzo Party Live management workspace.",
+  "style": {
+    "mode": "dark",
+    "accentColor": "#00bcd4",
+    "backgroundColor": "#07101e",
+    "panelColor": "#101e31",
+    "textColor": "#f1fbff",
+    "fontFamily": "Inter, system-ui, sans-serif",
+    "borderRadius": 12
+  }
+}

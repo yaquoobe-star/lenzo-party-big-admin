@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Lenzo Party Admin",
+  "short_name": "Lenzo Party",
+  "description": "Official Lenzo Party Live administration app.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07101e",
+  "theme_color": "#07101e",
+  "icons": [
+    {
+      "src": "/resources/lenzo-party-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

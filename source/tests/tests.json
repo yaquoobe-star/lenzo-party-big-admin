@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Signed-out visitors cannot access Lenzo Party Admin",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "AppDeploy email-link authentication",
+      "protected admin workspace",
+      "anonymous access denial"
+    ],
+    "description": "Verifies the admin dashboard stays hidden until an authorized owner signs in.",
+    "steps": [
+      "Open Lenzo Party Admin in a signed-out browser session",
+      "Inspect the page before signing in"
+    ],
+    "expected": "The secure Lenzo Party Admin sign-in screen is shown and management data remains hidden."
+  },
+  {
+    "name": "Authorized owner can open the fresh Lenzo workspace",
+    "viewport": "desktop",
+    "covers": [
+      "owner authentication",
+      "separate Lenzo Firebase connection status",
+      "fresh independent data workspace"
+    ],
+    "description": "Verifies an authorized owner reaches the Lenzo dashboard and sees its own Firebase connection state.",
+    "steps": [
+      "Sign in with the authorized owner email",
+      "Wait for the dashboard to load",
+      "Inspect the Firebase status banner and dashboard counters"
+    ],
+    "expected": "The Lenzo dashboard opens, shows zero initial KPI values, and reports the separate Firebase connection state without exposing credentials."
+  },
+  {
+    "name": "Admin can manage a new store item without Alpha Mate data",
+    "viewport": "mobile",
+    "covers": [
+      "gift and store management",
+      "new record creation",
+      "Lenzo-specific browser storage namespace",
+      "mobile admin layout"
+    ],
+    "description": "Verifies a new store item can be created in the Lenzo workspace and does not reuse Alpha Mate storage keys.",
+    "steps": [
+      "Open Store Management",
+      "Create a new gift with a unique name and save it",
+      "Refresh the page and inspect the Lenzo store list"
+    ],
+    "expected": "The newly created Lenzo item is visible in the Lenzo workspace and no Alpha Mate item is imported."
+  },
+  {
+    "name": "Unauthorized accounts are denied access",
+    "viewport": "desktop",
+    "covers": [
+      "backend admin email allowlist",
+      "unauthorized account denial",
+      "protected Firebase endpoints"
+    ],
+    "description": "Verifies accounts outside the explicit owner allowlist cannot read protected Lenzo admin endpoints.",
+    "steps": [
+      "Open the sign-in screen",
+      "Authenticate using an account outside the authorized owner email"
+    ],
+    "expected": "The session is rejected and the protected admin workspace remains inaccessible."
+  },
+  {
+    "name": "Installed web app uses Lenzo Party branding",
+    "viewport": "mobile",
+    "covers": [
+      "PWA web app manifest",
+      "Lenzo Party install icon and app name",
+      "standalone display mode",
+      "service worker registration"
+    ],
+    "description": "Verifies the install metadata and browser registration use the existing Lenzo Party logo and app identity.",
+    "steps": [
+      "Open the Lenzo Party Admin web app",
+      "Inspect the linked web app manifest",
+      "Check the app name, standalone display mode, theme colors and icon path"
+    ],
+    "expected": "The manifest identifies Lenzo Party Admin, uses the existing Lenzo Party logo, and declares standalone display with the Lenzo dark theme."
+  }
+]
